@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A friendly mini shop for everyday favorites.">
+  <title>Little Market — Everyday favorites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navigation page-width" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Little Market home">
+        <span class="brand-mark" aria-hidden="true">l.</span>
+        <span>little market</span>
+      </a>
+      <a class="nav-link" href="#shop">Shop all</a>
+      <button class="cart-trigger" id="cart-toggle" type="button" aria-label="Open shopping cart" aria-controls="cart-panel">
+        <span aria-hidden="true">Bag</span>
+        <span class="cart-icon" aria-hidden="true">↗</span>
+        <span class="cart-badge" id="cart-count" aria-live="polite">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero page-width" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A little joy, delivered</p>
+        <h1 id="hero-title">Good things for<br>your <span>everyday.</span></h1>
+        <p class="hero-description">Thoughtful finds, feel-good favorites, and tiny upgrades to make today a little brighter.</p>
+        <a class="primary-link" href="#shop">Find your favorite <span aria-hidden="true">↓</span></a>
+        <div class="hero-note"><span aria-hidden="true">✦</span> Curated with care, packed with love</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a sunny shopping bag">
+        <div class="sun-shape" aria-hidden="true"></div>
+        <div class="hero-sparkle sparkle-one" aria-hidden="true">✳</div>
+        <div class="hero-sparkle sparkle-two" aria-hidden="true">✦</div>
+        <div class="hero-bag" aria-hidden="true">
+          <div class="bag-handle"></div>
+          <div class="bag-front"><span>good<br>stuff</span><i>✿</i></div>
+        </div>
+        <div class="hero-sticker">made for<br>the little<br>moments <span>♡</span></div>
+        <div class="hero-ground" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="shop-section page-width" id="shop" aria-labelledby="shop-title">
+      <div class="shop-heading">
+        <div>
+          <p class="eyebrow">The happy little shop</p>
+          <h2 id="shop-title">Find your next favorite</h2>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+      </div>
+
+      <div class="shop-tools">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search products by name</span>
+          <input id="search-input" type="search" placeholder="Search something lovely..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <label class="sort-control">
+          <span class="visually-hidden">Sort products</span>
+          <select id="sort-select">
+            <option value="featured">Sort: Featured</option>
+            <option value="low-to-high">Price: Low to high</option>
+            <option value="high-to-low">Price: High to low</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="category-list" id="category-list" aria-label="Filter products by category"></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="newsletter page-width" aria-label="A little note from us">
+      <div class="newsletter-icon" aria-hidden="true">✉</div>
+      <div><h2>Good things, once in a while.</h2><p>We promise to keep it lovely and never too loud.</p></div>
+      <a href="#shop">Keep browsing <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer page-width">
+    <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">l.</span><span>little market</span></a>
+    <p>Small joys for everyday living. <span>© 2025 Little Market</span></p>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart" aria-hidden="true" inert>
+    <div class="cart-panel-header">
+      <div><p class="eyebrow">Your good things</p><h2>Your bag <span id="drawer-count">(0)</span></h2></div>
+      <button class="icon-button" id="close-cart" type="button" aria-label="Close shopping cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-panel-footer">
+      <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">₹0.00</strong></div>
+      <p class="shipping-note">Shipping and taxes calculated at checkout.</p>
+      <button class="checkout-button" id="checkout-button" type="button" disabled>Checkout <span aria-hidden="true">→</span></button>
+      <p class="secure-note"><span aria-hidden="true">♡</span> A little treat, coming right up.</p>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="checkout-modal" aria-hidden="true" inert>
+    <section class="checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-describedby="checkout-description">
+      <button class="icon-button modal-close" id="close-modal" type="button" aria-label="Close checkout">×</button>
+      <div class="checkout-heading">
+        <span class="checkout-icon" aria-hidden="true">♡</span>
+        <p class="eyebrow">One last little thing</p>
+        <h2 id="checkout-title">Your order preview</h2>
+        <p id="checkout-description">Here's what your happy little parcel will look like.</p>
+      </div>
+      <div class="checkout-items" id="checkout-items"></div>
+      <div class="checkout-totals" id="checkout-totals"></div>
+      <button class="checkout-button place-order-button" id="place-order" type="button">Place order <span aria-hidden="true">→</span></button>
+      <p class="demo-note">This is a demo — no payment will be taken.</p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
